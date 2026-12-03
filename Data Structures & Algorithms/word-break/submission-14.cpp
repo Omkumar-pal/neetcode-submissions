@@ -1,0 +1,38 @@
+class Solution {
+public:
+    bool solve(int i, string& s, unordered_set<string>& st,
+               vector<int>& dp) {
+
+        // Entire string successfully segmented
+        if (i == s.size()) return true;
+
+        if (dp[i] != -1) return dp[i];
+
+        string temp = "";
+
+        for (int j = i; j < s.size(); j++) {
+
+            temp += s[j];
+
+            // If current substring is a dictionary word
+            if (st.count(temp)) {
+
+                // Recursively solve the remaining suffix
+                if (solve(j + 1, s, st, dp)) {
+                    return dp[i] = true;
+                }
+            }
+        }
+
+        return dp[i] = false;
+    }
+
+    bool wordBreak(string s, vector<string>& wordDict) {
+
+        unordered_set<string> st(wordDict.begin(), wordDict.end());
+
+        vector<int> dp(s.size(), -1);
+
+        return solve(0, s, st, dp);
+    }
+    };
